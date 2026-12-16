@@ -1,4 +1,5 @@
 import math
+from database import insert_meal
 
 def get_valid_input(prompt, type_func):
     while True:
@@ -23,7 +24,7 @@ def get_valid_input(prompt, type_func):
 
 def create_meal(meal, calories, protein, carbs, fat):
     return {
-        "meal": meal,
+        "meal_name": meal,
         "calories": calories,
         "protein": protein,
         "carbs": carbs,
@@ -33,7 +34,7 @@ def create_meal(meal, calories, protein, carbs, fat):
 def display_meals(meals):
     print(f"--------------------------")
     for meal in meals:
-        print(f"Meal: {meal['meal']}")
+        print(f"Meal: {meal['meal_name']}")
         print(f"Calories: {meal['calories']} kcal")
         print(f"Protein: {meal['protein']} g")
         print(f"Carbs: {meal['carbs']} g")
@@ -68,6 +69,7 @@ def main():
             fat = get_valid_input("Fat (g): ", float)
             dict_meal = create_meal(meal, calories, protein, carbs, fat)
             meals.append(dict_meal)
+            insert_meal(dict_meal)  # Insert meal into the database
             Exit = input("Do you want to exit? (yes/no): ").strip().lower()
             if Exit == "yes":
                 break
